@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../platform_detector/platform_detector.dart';
@@ -29,7 +29,7 @@ class _HomePageState extends State<HomePage> {
       appBar: isMobile
           ? AppBar(
               title: Text(
-                '${widget.state.location}',
+                '${widget.state.uri.toString()}',
               ),
               backgroundColor: Colors.black,
               actions: [
@@ -66,7 +66,7 @@ class _HomePageState extends State<HomePage> {
     return SizedBox(
       width: isCollapsed ? 45 : leftLayoutWidth,
       child: Menu(
-        router: widget.state.location,
+        router: widget.state.uri.toString(),
         isCollapsed: isCollapsed && !isMobile,
         onUnCollapsed: () {
           isCollapsed = false;

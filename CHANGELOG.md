@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.4.3+]
+
+- 2.4.3+1
+  - refactor: upgrade flutter to `3.50.2` and migrate to standalone `material_ui` package
+
 ## [2.4.2+]
 
 - 2.4.2+1

@@ -1,1 +1,6 @@
+analyzer:
+  exclude:
+    - build/**
+    - macos/**
+    - linux/**
 include: package:lints/recommended.yaml

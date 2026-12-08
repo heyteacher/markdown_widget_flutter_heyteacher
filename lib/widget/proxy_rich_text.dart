@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../config/markdown_generator.dart';
 
@@ -7,11 +7,7 @@ class ProxyRichText extends StatelessWidget {
   final InlineSpan textSpan;
   final RichTextBuilder? richTextBuilder;
 
-  const ProxyRichText(
-    this.textSpan, {
-    Key? key,
-    this.richTextBuilder,
-  }) : super(key: key);
+  const ProxyRichText(this.textSpan, {super.key, this.richTextBuilder});
 
   @override
   Widget build(BuildContext context) {

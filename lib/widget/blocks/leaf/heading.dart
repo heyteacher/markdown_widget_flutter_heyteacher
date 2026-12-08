@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../config/configs.dart';
 import '../../../config/markdown_generator.dart';
 import '../../proxy_rich_text.dart';
@@ -70,13 +70,14 @@ class HeadingNode extends ElementNode {
 class _Divider extends StatelessWidget {
   final HeadingDivider divider;
 
-  const _Divider({Key? key, required this.divider}) : super(key: key);
+  const _Divider({required this.divider});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-        margin: EdgeInsets.only(top: divider.space),
-        child: Divider(height: divider.height, color: divider.color));
+      margin: EdgeInsets.only(top: divider.space),
+      child: Divider(height: divider.height, color: divider.color),
+    );
   }
 }
 
@@ -91,16 +92,18 @@ class HeadingDivider {
   ///the height of divider
   final double height;
 
-  HeadingDivider(
-      {this.space = 4.8,
-      this.color = const Color(0xFFd7dde3),
-      this.height = 1.0});
+  HeadingDivider({
+    this.space = 4.8,
+    this.color = const Color(0xFFd7dde3),
+    this.height = 1.0,
+  });
 
   HeadingDivider copy({Color? color, double? space, double? height}) =>
       HeadingDivider(
-          color: color ?? this.color,
-          space: space ?? this.space,
-          height: height ?? this.height);
+        color: color ?? this.color,
+        space: space ?? this.space,
+        height: height ?? this.height,
+      );
 
   static HeadingDivider h1 = HeadingDivider();
 
@@ -142,12 +145,13 @@ class H1Config extends HeadingConfig {
   String get tag => MarkdownTag.h1.name;
 
   static H1Config get darkConfig => const H1Config(
-          style: TextStyle(
-        fontSize: 32,
-        height: 40 / 32,
-        color: Colors.white,
-        fontWeight: FontWeight.bold,
-      ));
+    style: TextStyle(
+      fontSize: 32,
+      height: 40 / 32,
+      color: Colors.white,
+      fontWeight: FontWeight.bold,
+    ),
+  );
 
   @override
   HeadingDivider? get divider => HeadingDivider.h1;
@@ -173,12 +177,13 @@ class H2Config extends HeadingConfig {
   String get tag => MarkdownTag.h2.name;
 
   static H2Config get darkConfig => const H2Config(
-          style: TextStyle(
-        fontSize: 24,
-        height: 30 / 24,
-        color: Colors.white,
-        fontWeight: FontWeight.bold,
-      ));
+    style: TextStyle(
+      fontSize: 24,
+      height: 30 / 24,
+      color: Colors.white,
+      fontWeight: FontWeight.bold,
+    ),
+  );
 
   @override
   HeadingDivider? get divider => HeadingDivider.h2;
@@ -204,12 +209,13 @@ class H3Config extends HeadingConfig {
   String get tag => MarkdownTag.h3.name;
 
   static H3Config get darkConfig => const H3Config(
-          style: TextStyle(
-        fontSize: 20,
-        height: 25 / 20,
-        color: Colors.white,
-        fontWeight: FontWeight.bold,
-      ));
+    style: TextStyle(
+      fontSize: 20,
+      height: 25 / 20,
+      color: Colors.white,
+      fontWeight: FontWeight.bold,
+    ),
+  );
 
   @override
   HeadingDivider? get divider => HeadingDivider.h3;
@@ -235,12 +241,13 @@ class H4Config extends HeadingConfig {
   String get tag => MarkdownTag.h4.name;
 
   static H4Config get darkConfig => const H4Config(
-          style: TextStyle(
-        fontSize: 16,
-        height: 20 / 16,
-        color: Colors.white,
-        fontWeight: FontWeight.bold,
-      ));
+    style: TextStyle(
+      fontSize: 16,
+      height: 20 / 16,
+      color: Colors.white,
+      fontWeight: FontWeight.bold,
+    ),
+  );
 }
 
 ///config class for h5
@@ -263,12 +270,13 @@ class H5Config extends HeadingConfig {
   String get tag => MarkdownTag.h5.name;
 
   static H5Config get darkConfig => const H5Config(
-          style: TextStyle(
-        fontSize: 16,
-        height: 20 / 16,
-        color: Colors.white,
-        fontWeight: FontWeight.bold,
-      ));
+    style: TextStyle(
+      fontSize: 16,
+      height: 20 / 16,
+      color: Colors.white,
+      fontWeight: FontWeight.bold,
+    ),
+  );
 }
 
 ///config class for h6
@@ -291,10 +299,11 @@ class H6Config extends HeadingConfig {
   String get tag => MarkdownTag.h6.name;
 
   static H6Config get darkConfig => const H6Config(
-          style: TextStyle(
-        fontSize: 16,
-        height: 20 / 16,
-        color: Colors.white,
-        fontWeight: FontWeight.bold,
-      ));
+    style: TextStyle(
+      fontSize: 16,
+      height: 20 / 16,
+      color: Colors.white,
+      fontWeight: FontWeight.bold,
+    ),
+  );
 }

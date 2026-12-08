@@ -1,6 +1,6 @@
 import 'dart:collection';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:markdown_widget_flutter_heyteacher/markdown_widget.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
@@ -34,7 +34,7 @@ class MarkdownWidget extends StatefulWidget {
   final AutoScrollController? _autoScrollController;
 
   const MarkdownWidget({
-    Key? key,
+    super.key,
     required this.data,
     this.tocController,
     this.physics,
@@ -44,7 +44,7 @@ class MarkdownWidget extends StatefulWidget {
     this.config,
     this.markdownGenerator,
     this._autoScrollController,
-  }) : super(key: key);
+  });
 
   @override
   MarkdownWidgetState createState() => MarkdownWidgetState();

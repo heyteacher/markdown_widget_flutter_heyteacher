@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:markdown_widget_flutter_heyteacher/markdown_widget.dart';
 
 ///Tag: [MarkdownTag.img]
@@ -24,48 +24,67 @@ class ImageNode extends SpanNode {
     final alt = attributes['alt'] ?? '';
     final isNetImage = imageUrl.startsWith('http');
     final imgWidget = isNetImage
-        ? Image.network(imageUrl,
+        ? Image.network(
+            imageUrl,
             width: width,
             height: height,
-            fit: BoxFit.cover, errorBuilder: (ctx, error, stacktrace) {
-            return buildErrorImage(imageUrl, alt, error);
-          })
-        : Image.asset(imageUrl, width: width, height: height, fit: BoxFit.cover,
+            fit: BoxFit.cover,
             errorBuilder: (ctx, error, stacktrace) {
-            return buildErrorImage(imageUrl, alt, error);
-          });
+              return buildErrorImage(imageUrl, alt, error);
+            },
+          )
+        : Image.asset(
+            imageUrl,
+            width: width,
+            height: height,
+            fit: BoxFit.cover,
+            errorBuilder: (ctx, error, stacktrace) {
+              return buildErrorImage(imageUrl, alt, error);
+            },
+          );
     final result = (parent != null && parent is LinkNode)
         ? imgWidget
-        : Builder(builder: (context) {
-            return InkWell(
-              child: Hero(child: imgWidget, tag: imgWidget.hashCode),
-              onTap: () => _showImage(context, imgWidget),
-            );
-          });
+        : Builder(
+            builder: (context) {
+              return InkWell(
+                child: Hero(child: imgWidget, tag: imgWidget.hashCode),
+                onTap: () => _showImage(context, imgWidget),
+              );
+            },
+          );
     return WidgetSpan(
-        child: imgConfig.builder?.call(imageUrl, attributes) ?? result);
+      child: imgConfig.builder?.call(imageUrl, attributes) ?? result,
+    );
   }
 
   Widget buildErrorImage(String url, String alt, Object? error) {
     return ProxyRichText(
-      TextSpan(children: [
-        WidgetSpan(
-            child: Icon(Icons.broken_image,
-                color: Colors.redAccent,
-                size: (parentStyle?.fontSize ??
-                        config.p.textStyle.fontSize ??
-                        16) *
-                    (parentStyle?.height ?? config.p.textStyle.height ?? 1.2))),
-        TextSpan(text: alt, style: parentStyle ?? config.p.textStyle),
-      ]),
+      TextSpan(
+        children: [
+          WidgetSpan(
+            child: Icon(
+              Icons.broken_image,
+              color: Colors.redAccent,
+              size:
+                  (parentStyle?.fontSize ?? config.p.textStyle.fontSize ?? 16) *
+                  (parentStyle?.height ?? config.p.textStyle.height ?? 1.2),
+            ),
+          ),
+          TextSpan(text: alt, style: parentStyle ?? config.p.textStyle),
+        ],
+      ),
       richTextBuilder: visitor.richTextBuilder,
     );
   }
 
   ///show image in a new window
   void _showImage(BuildContext context, Widget child) {
-    Navigator.of(context).push(PageRouteBuilder(
-        opaque: false, pageBuilder: (_, __, ___) => ImageViewer(child: child)));
+    Navigator.of(context).push(
+      PageRouteBuilder(
+        opaque: false,
+        pageBuilder: (_, _, _) => ImageViewer(child: child),
+      ),
+    );
   }
 }
 
@@ -88,7 +107,7 @@ class ImgConfig implements InlineConfig {
 class ImageViewer extends StatelessWidget {
   final Widget child;
 
-  const ImageViewer({Key? key, required this.child}) : super(key: key);
+  const ImageViewer({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -100,7 +119,10 @@ class ImageViewer extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             InteractiveViewer(
-                child: Center(child: Hero(child: child, tag: child.hashCode))),
+              child: Center(
+                child: Hero(child: child, tag: child.hashCode),
+              ),
+            ),
             Align(
               alignment: Alignment.bottomCenter,
               child: Padding(
@@ -108,19 +130,17 @@ class ImageViewer extends StatelessWidget {
                 child: IconButton(
                   onPressed: () => Navigator.of(context).pop(),
                   icon: Container(
-                    child: Icon(
-                      Icons.clear,
-                      color: Colors.grey,
-                    ),
+                    child: Icon(Icons.clear, color: Colors.grey),
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                        color: Colors.white.toOpacity(0.2),
-                        shape: BoxShape.circle),
+                      color: Colors.white.toOpacity(0.2),
+                      shape: BoxShape.circle,
+                    ),
                   ),
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),
@@ -128,6 +148,6 @@ class ImageViewer extends StatelessWidget {
   }
 }
 
-typedef ImgBuilder = Widget Function(
-    String url, Map<String, String> attributes);
+typedef ImgBuilder =
+    Widget Function(String url, Map<String, String> attributes);
 typedef ErrorImgBuilder = Widget Function(String url, String alt, Object error);

@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../config/configs.dart';
 import '../span_node.dart';
@@ -21,10 +21,11 @@ class InputNode extends SpanNode {
     }
     final parentStyleHeight =
         (parentStyle?.fontSize ?? config.p.textStyle.fontSize ?? 16.0) *
-            (parentStyle?.height ?? config.p.textStyle.height ?? 1.5);
+        (parentStyle?.height ?? config.p.textStyle.height ?? 1.5);
     final marginTop = max((parentStyleHeight / 2) - 12, 0.0);
     return WidgetSpan(
-      child: config.input.builder?.call(checked) ??
+      child:
+          config.input.builder?.call(checked) ??
           Padding(
             padding: EdgeInsets.fromLTRB(2, marginTop, 2, 0),
             child: MCheckBox(checked: checked),
@@ -51,7 +52,7 @@ class CheckBoxConfig implements InlineConfig {
 class MCheckBox extends StatelessWidget {
   final bool checked;
 
-  const MCheckBox({Key? key, required this.checked}) : super(key: key);
+  const MCheckBox({super.key, required this.checked});
 
   @override
   Widget build(BuildContext context) {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:markdown_widget_flutter_heyteacher/markdown_widget.dart';
 
@@ -67,9 +67,9 @@ void main() {
     test('should apply custom config', () {
       final generator = MarkdownGenerator();
       const markdown = '# Hello';
-      final config = MarkdownConfig(configs: [
-        H1Config(style: TextStyle(fontSize: 40, color: Colors.red))
-      ]);
+      final config = MarkdownConfig(
+        configs: [H1Config(style: TextStyle(fontSize: 40, color: Colors.red))],
+      );
 
       final widgets = generator.buildWidgets(markdown, config: config);
 
@@ -122,9 +122,7 @@ void main() {
 
     test('should support custom textGenerator', () {
       final textNode = TextNode(text: 'Test');
-      final generator = MarkdownGenerator(
-        textGenerator: (_, __, ___) => textNode,
-      );
+      final generator = MarkdownGenerator(textGenerator: (_, _, _) => textNode);
 
       const markdown = 'Hello World';
       final widgets = generator.buildWidgets(markdown);
@@ -159,9 +157,7 @@ void main() {
     });
 
     test('should support custom splitRegExp', () {
-      final generator = MarkdownGenerator(
-        splitRegExp: RegExp(r'\n'),
-      );
+      final generator = MarkdownGenerator(splitRegExp: RegExp(r'\n'));
 
       const markdown = 'Line 1\nLine 2';
       final widgets = generator.buildWidgets(markdown);
@@ -297,7 +293,10 @@ code here
 [Link](https://example.com)''';
 
       List<TocItem>? tocList;
-      final widgets = generator.buildWidgets(markdown, onTocList: (list) => tocList = list);
+      final widgets = generator.buildWidgets(
+        markdown,
+        onTocList: (list) => tocList = list,
+      );
 
       expect(widgets, isNotEmpty);
       expect(tocList, isNotEmpty);
@@ -344,9 +343,7 @@ code here
     });
 
     test('should exclude all headings when filter returns false', () {
-      final generator = MarkdownGenerator(
-        headingNodeFilter: (node) => false,
-      );
+      final generator = MarkdownGenerator(headingNodeFilter: (node) => false);
 
       const markdown = '''# H1
 ## H2
@@ -412,9 +409,7 @@ Paragraph 2''';
     });
 
     test('should preserve empty lines when enabled', () {
-      final generator = MarkdownGenerator(
-        preserveEmptyLines: true,
-      );
+      final generator = MarkdownGenerator(preserveEmptyLines: true);
       const markdown = '''Paragraph 1
 
 
@@ -428,9 +423,7 @@ Paragraph 2''';
     });
 
     test('should preserve single empty line', () {
-      final generator = MarkdownGenerator(
-        preserveEmptyLines: true,
-      );
+      final generator = MarkdownGenerator(preserveEmptyLines: true);
       const markdown = '''Line 1
 
 Line 2''';
@@ -444,9 +437,7 @@ Line 2''';
     });
 
     test('should preserve multiple consecutive empty lines', () {
-      final generator = MarkdownGenerator(
-        preserveEmptyLines: true,
-      );
+      final generator = MarkdownGenerator(preserveEmptyLines: true);
       const markdown = '''Paragraph 1
 
 
@@ -460,9 +451,7 @@ Paragraph 2''';
     });
 
     test('should preserve empty lines at the start', () {
-      final generator = MarkdownGenerator(
-        preserveEmptyLines: true,
-      );
+      final generator = MarkdownGenerator(preserveEmptyLines: true);
       const markdown = '''
 
 # Title''';
@@ -473,9 +462,7 @@ Paragraph 2''';
     });
 
     test('should preserve empty lines at the end', () {
-      final generator = MarkdownGenerator(
-        preserveEmptyLines: true,
-      );
+      final generator = MarkdownGenerator(preserveEmptyLines: true);
       const markdown = '''# Title
 
 ''';
@@ -486,9 +473,7 @@ Paragraph 2''';
     });
 
     test('should work with other markdown features', () {
-      final generator = MarkdownGenerator(
-        preserveEmptyLines: true,
-      );
+      final generator = MarkdownGenerator(preserveEmptyLines: true);
       const markdown = '''# Title
 
 
@@ -511,9 +496,7 @@ code
     });
 
     test('should handle Windows line endings', () {
-      final generator = MarkdownGenerator(
-        preserveEmptyLines: true,
-      );
+      final generator = MarkdownGenerator(preserveEmptyLines: true);
       const markdown = 'Line 1\r\n\r\nLine 2';
 
       final widgets = generator.buildWidgets(markdown);
@@ -522,9 +505,7 @@ code
     });
 
     test('should handle mixed line endings', () {
-      final generator = MarkdownGenerator(
-        preserveEmptyLines: true,
-      );
+      final generator = MarkdownGenerator(preserveEmptyLines: true);
       const markdown = 'Line 1\n\nLine 2\r\n\r\nLine 3';
 
       final widgets = generator.buildWidgets(markdown);
@@ -533,12 +514,8 @@ code
     });
 
     test('should not affect non-empty content', () {
-      final generator1 = MarkdownGenerator(
-        preserveEmptyLines: true,
-      );
-      final generator2 = MarkdownGenerator(
-        preserveEmptyLines: false,
-      );
+      final generator1 = MarkdownGenerator(preserveEmptyLines: true);
+      final generator2 = MarkdownGenerator(preserveEmptyLines: false);
       const markdown = '''# Title
 ## Subtitle
 
@@ -552,9 +529,7 @@ This is **bold** and *italic*.''';
     });
 
     test('should work with TOC generation', () {
-      final generator = MarkdownGenerator(
-        preserveEmptyLines: true,
-      );
+      final generator = MarkdownGenerator(preserveEmptyLines: true);
       const markdown = '''# Heading 1
 
 
@@ -564,7 +539,10 @@ This is **bold** and *italic*.''';
 ### Heading 3''';
 
       List<TocItem>? tocList;
-      final widgets = generator.buildWidgets(markdown, onTocList: (list) => tocList = list);
+      final widgets = generator.buildWidgets(
+        markdown,
+        onTocList: (list) => tocList = list,
+      );
 
       expect(widgets, isNotEmpty);
       expect(tocList, isNotEmpty);
@@ -572,16 +550,14 @@ This is **bold** and *italic*.''';
     });
 
     test('should work with custom config', () {
-      final generator = MarkdownGenerator(
-        preserveEmptyLines: true,
-      );
+      final generator = MarkdownGenerator(preserveEmptyLines: true);
       const markdown = '''# Title
 
 
 Content''';
-      final config = MarkdownConfig(configs: [
-        H1Config(style: TextStyle(fontSize: 40, color: Colors.red))
-      ]);
+      final config = MarkdownConfig(
+        configs: [H1Config(style: TextStyle(fontSize: 40, color: Colors.red))],
+      );
 
       final widgets = generator.buildWidgets(markdown, config: config);
 
@@ -589,9 +565,7 @@ Content''';
     });
 
     test('should handle markdown with only empty lines', () {
-      final generator = MarkdownGenerator(
-        preserveEmptyLines: true,
-      );
+      final generator = MarkdownGenerator(preserveEmptyLines: true);
       const markdown = '''
 
 

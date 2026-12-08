@@ -1,6 +1,6 @@
 import 'package:html/dom.dart' as h;
 import 'package:markdown/markdown.dart' as m;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:html/parser.dart';
 import 'package:html/dom_parsing.dart';
 import 'package:markdown_widget_flutter_heyteacher/markdown_widget.dart';

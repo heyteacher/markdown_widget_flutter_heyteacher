@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_redux/flutter_redux.dart';
 import 'package:go_router/go_router.dart';
 
@@ -52,7 +52,7 @@ GoRoute _buildRoute(RouterEnum path, Widget page) {
     pageBuilder: (ctx, state) => _WebPage(
       key: state.pageKey,
       child: page,
-      name: state.fullpath,
+      name: state.fullPath,
     ),
   );
 }
